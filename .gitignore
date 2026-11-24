@@ -1,0 +1,17 @@
+# VS Code
+.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Env
+.env
+.env.*
+venv/
+
+# Python
+__pycache__/
