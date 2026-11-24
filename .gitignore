@@ -2,16 +2,33 @@
 .vscode/
 *.code-workspace
 
+# PyCharm
+.idea/
+
 # macOS
 .DS_Store
 
 # Logs
 *.log
 
-# Env
+# Environnements
 .env
 .env.*
+!.env.example
 venv/
+.venv/
+env/
 
 # Python
 __pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tests et outils
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
