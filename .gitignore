@@ -32,3 +32,8 @@ dist/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+
+# Garder les dossiers du projet de test
+!dossier_pour_test/venv/
+!dossier_pour_test/__pycache__/
+!dossier_pour_test/__pycache__/*.pyc
