@@ -31,7 +31,7 @@ def main() -> None:
     for fichier in resultat["fichiers_python"]:
         try:
             print(parseur(fichier))
-        except (FileNotFoundError, UnicodeDecodeError) as e:
+        except (FileNotFoundError, UnicodeDecodeError, SyntaxError) as e:
             print(f"Fichier illisible : {fichier} ({e})")
 
 if __name__ == "__main__":
