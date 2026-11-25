@@ -1,0 +1,50 @@
+"""Fichier volumineux pour tester le seuil de taille."""
+
+
+def grosse_fonction():
+    valeur_0 = "texte de remplissage numéro 0"
+    valeur_1 = "texte de remplissage numéro 1"
+    valeur_2 = "texte de remplissage numéro 2"
+    valeur_3 = "texte de remplissage numéro 3"
+    valeur_4 = "texte de remplissage numéro 4"
+    valeur_5 = "texte de remplissage numéro 5"
+    valeur_6 = "texte de remplissage numéro 6"
+    valeur_7 = "texte de remplissage numéro 7"
+    valeur_8 = "texte de remplissage numéro 8"
+    valeur_9 = "texte de remplissage numéro 9"
+    valeur_10 = "texte de remplissage numéro 10"
+    valeur_11 = "texte de remplissage numéro 11"
+    valeur_12 = "texte de remplissage numéro 12"
+    valeur_13 = "texte de remplissage numéro 13"
+    valeur_14 = "texte de remplissage numéro 14"
+    valeur_15 = "texte de remplissage numéro 15"
+    valeur_16 = "texte de remplissage numéro 16"
+    valeur_17 = "texte de remplissage numéro 17"
+    valeur_18 = "texte de remplissage numéro 18"
+    valeur_19 = "texte de remplissage numéro 19"
+    valeur_20 = "texte de remplissage numéro 20"
+    valeur_21 = "texte de remplissage numéro 21"
+    valeur_22 = "texte de remplissage numéro 22"
+    valeur_23 = "texte de remplissage numéro 23"
+    valeur_24 = "texte de remplissage numéro 24"
+    valeur_25 = "texte de remplissage numéro 25"
+    valeur_26 = "texte de remplissage numéro 26"
+    valeur_27 = "texte de remplissage numéro 27"
+    valeur_28 = "texte de remplissage numéro 28"
+    valeur_29 = "texte de remplissage numéro 29"
+    valeur_30 = "texte de remplissage numéro 30"
+    valeur_31 = "texte de remplissage numéro 31"
+    valeur_32 = "texte de remplissage numéro 32"
+    valeur_33 = "texte de remplissage numéro 33"
+    valeur_34 = "texte de remplissage numéro 34"
+    valeur_35 = "texte de remplissage numéro 35"
+    valeur_36 = "texte de remplissage numéro 36"
+    valeur_37 = "texte de remplissage numéro 37"
+    valeur_38 = "texte de remplissage numéro 38"
+    valeur_39 = "texte de remplissage numéro 39"
+    return valeur_0
+
+
+class GrosseClasse:
+    def methode(self):
+        return 1

@@ -1,33 +1,36 @@
-"""Lancement de l'analyse depuis le terminal."""
+"""Point d'entrée du projet de test."""
 
-import argparse
+import os
+import sys
+from pathlib import Path
 
-from config import TAILLE_SEUIL_DEFAUT
-from scanner import scanner_dossier
+import requests
+
+from outils.calcul import addition
+import utils
 
 
-def main() -> None:
-    """Lit les arguments, lance le scan et affiche le résultat."""
-    parser = argparse.ArgumentParser(description="Analyse le contenu d'un dossier Python.")
-    parser.add_argument("chemin_dossier", help="Chemin du dossier à analyser")
-    parser.add_argument("--taille_seuil", type=int, default=TAILLE_SEUIL_DEFAUT,
-                        help="Seuil des fichiers volumineux, en octets")
-    args = parser.parse_args()
+# Constante du programme
+URL = "https://example.com"
 
-    try:
-        resultat = scanner_dossier(args.chemin_dossier, args.taille_seuil)
-    except NotADirectoryError as e:
-        print(e)
-        return
 
-    # Affichage provisoire, en attendant reporter.py
-    for cle, valeur in resultat.items():
-        if isinstance(valeur, list):
-            print(f"{cle} :")
-            for chemin in valeur:
-                print(f"  - {chemin}")
-        else:
-            print(f"{cle} : {valeur}")
+class Application:
+    """Une petite application."""
+
+    def __init__(self, nom):
+        self.nom = nom
+
+    def lancer(self):
+        # Affiche le nom
+        print(self.nom)
+        return addition(1, 2)
+
+
+def main():
+    app = Application("test")  # création de l'application
+    app.lancer()
+    print(os.getcwd(), sys.argv, Path("."), utils.saluer())
+    requests.get(URL)
 
 
 if __name__ == "__main__":
