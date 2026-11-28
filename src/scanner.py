@@ -21,7 +21,9 @@ def est_exclu(chemin: Path, racine: Path) -> bool:
     return False
 
 
-def trier_chemins(chemin_dossier: str) -> tuple[list[Path], list[Path], list[Path], list[Path]]:
+def trier_chemins(
+    chemin_dossier: str,
+) -> tuple[list[Path], list[Path], list[Path], list[Path]]:
     """Parcourt le dossier et range chaque chemin dans une seule catégorie.
 
     Renvoie : (fichiers_python, sous_dossiers, fichiers_config, autres_fichiers).
@@ -72,27 +74,25 @@ def scanner_dossier(chemin_dossier: str, taille_seuil: int) -> dict:
     if not Path(chemin_dossier).is_dir():
         raise NotADirectoryError(f"Dossier introuvable : {chemin_dossier}")
 
-    fichiers_python, sous_dossiers, fichiers_config, autres_fichiers = trier_chemins(chemin_dossier)
+    fichiers_python, sous_dossiers, fichiers_config, autres_fichiers = trier_chemins(
+        chemin_dossier
+    )
     tous_les_fichiers = fichiers_python + fichiers_config + autres_fichiers
 
     return {
         # Sous-dossiers
         "sous_dossiers": sous_dossiers,
         "nombre_sous_dossiers": len(sous_dossiers),
-
         # Fichiers Python
         "fichiers_python": fichiers_python,
         "nombre_fichiers_python": len(fichiers_python),
         "taille_totale_python": calculer_taille_fichiers(fichiers_python),
-
         # Fichiers de configuration
         "fichiers_config": fichiers_config,
         "nombre_fichiers_config": len(fichiers_config),
-
         # Autres fichiers
         "autres_fichiers": autres_fichiers,
         "nombre_autres_fichiers": len(autres_fichiers),
-
         # Tout le projet
         "nombre_fichiers_total": len(tous_les_fichiers),
         "taille_totale": calculer_taille_fichiers(tous_les_fichiers),
