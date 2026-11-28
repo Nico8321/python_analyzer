@@ -9,3 +9,96 @@
 • Identification des dépendances déclarées mais apparemment non utilisées.
 
 """
+
+import sys
+from pathlib import Path
+
+from config import FICHIERS_POINT_ENTREE, SEPARATEURS_VERSION
+from parser import Analyse
+
+
+def noms_importes(analyses: list[Analyse]) -> set[str]:
+    noms = set()
+    for analyse in analyses:
+        for importe in analyse.imports:
+            for partie in importe.split("."):
+                if partie != "":
+                    noms.add(partie)
+    return noms
+
+
+def fichiers_inutilises(
+    fichiers_python: list[Path], analyses: list[Analyse]
+) -> list[Path]:
+
+    importes = noms_importes(analyses)
+    inutilises = []
+    for fichier in fichiers_python:
+        if fichier.name in FICHIERS_POINT_ENTREE:
+            continue
+        if fichier.name.startswith("test_"):
+            continue
+        if fichier.stem in importes:
+            continue
+        if fichier.parent.name in importes:
+            continue
+        inutilises.append(fichier)
+    return inutilises
+
+
+def modules_utilises(analyses: list[Analyse]) -> set[str]:
+
+    resultat = set()
+    for analyse in analyses:
+        for importe in analyse.imports:
+            if importe == ".":
+                continue
+            nom = importe.split(".")[0]
+            resultat.add(nom)
+    return resultat
+
+
+def modules_du_projet(
+    fichiers_python: list[Path], sous_dossiers: list[Path]
+) -> set[str]:
+
+    noms = set()
+    for fichier in fichiers_python:
+        noms.add(fichier.stem)
+    for dossier in sous_dossiers:
+        noms.add(dossier.name)
+    return noms
+
+
+def dependances_externes(modules: set[str], locaux: set[str]) -> set[str]:
+
+    externes = set()
+    for nom in modules:
+        if nom in sys.stdlib_module_names:
+            continue
+        if nom in locaux:
+            continue
+        externes.add(nom)
+    return externes
+
+
+def lire_requirements(chemin: Path | None) -> set[str]:
+    if chemin is None or not chemin.exists():
+        return set()
+
+    noms = set()
+    with open(chemin, encoding="utf-8") as f:
+        for ligne in f:
+            ligne = ligne.strip()
+            if ligne == "" or ligne.startswith("#"):
+                continue
+            for sep in SEPARATEURS_VERSION:
+                ligne = ligne.split(sep)[0]
+                nom = ligne.strip().lower().replace("-", "_")
+            noms.add(nom)
+    return noms
+
+
+def comparaison_dependances(requirements: set[str], dependances: set[str]) -> set[str]:
+
+    return requirements - dependances
