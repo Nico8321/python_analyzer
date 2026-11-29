@@ -13,11 +13,12 @@
 import sys
 from pathlib import Path
 
-from config import FICHIERS_POINT_ENTREE, SEPARATEURS_VERSION
+from config import FICHIERS_POINT_ENTREE, NOMS_IMPORT_PAQUETS, SEPARATEURS_VERSION
 from parser import Analyse
 
 
 def noms_importes(analyses: list[Analyse]) -> set[str]:
+    """Renvoie toutes les parties des noms importés (ex. "a.b" donne "a" et "b")."""
     noms = set()
     for analyse in analyses:
         for importe in analyse.imports:
@@ -30,6 +31,10 @@ def noms_importes(analyses: list[Analyse]) -> set[str]:
 def fichiers_inutilises(
     fichiers_python: list[Path], analyses: list[Analyse]
 ) -> list[Path]:
+    """Renvoie les fichiers Python que le projet n'importe jamais.
+
+    Ignore les points d'entrée et les fichiers de test (test_*).
+    """
 
     importes = noms_importes(analyses)
     inutilises = []
@@ -47,7 +52,7 @@ def fichiers_inutilises(
 
 
 def modules_utilises(analyses: list[Analyse]) -> set[str]:
-
+    """Renvoie le nom racine de chaque module importé (ex. "os.path" donne "os")."""
     resultat = set()
     for analyse in analyses:
         for importe in analyse.imports:
@@ -61,6 +66,7 @@ def modules_utilises(analyses: list[Analyse]) -> set[str]:
 def modules_du_projet(
     fichiers_python: list[Path], sous_dossiers: list[Path]
 ) -> set[str]:
+    """Renvoie les noms des modules locaux : fichiers .py et sous-dossiers du projet."""
 
     noms = set()
     for fichier in fichiers_python:
@@ -71,7 +77,7 @@ def modules_du_projet(
 
 
 def dependances_externes(modules: set[str], locaux: set[str]) -> set[str]:
-
+    """Renvoie les modules qui ne font ni partie de la bibliothèque standard ni du projet."""
     externes = set()
     for nom in modules:
         if nom in sys.stdlib_module_names:
@@ -83,6 +89,11 @@ def dependances_externes(modules: set[str], locaux: set[str]) -> set[str]:
 
 
 def lire_requirements(chemin: Path | None) -> set[str]:
+    """Lit requirements.txt et renvoie les noms des paquets déclarés.
+
+    Les noms sont mis en minuscules, les "-" sont remplacés par "_" et les
+    versions sont retirées. Renvoie un ensemble vide si le fichier est absent.
+    """
     if chemin is None or not chemin.exists():
         return set()
 
@@ -100,5 +111,10 @@ def lire_requirements(chemin: Path | None) -> set[str]:
 
 
 def comparaison_dependances(requirements: set[str], dependances: set[str]) -> set[str]:
+    """Renvoie les dépendances déclarées dans requirements.txt mais jamais importées."""
 
-    return requirements - dependances
+    importees = set()
+    for nom in dependances:
+        nom = nom.lower().replace("-", "_")
+        importees.add(NOMS_IMPORT_PAQUETS.get(nom, nom))
+    return requirements - importees

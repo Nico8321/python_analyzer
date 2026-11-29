@@ -16,3 +16,10 @@ SEPARATEURS_VERSION = [
     "@",
 ]
 FICHIERS_POINT_ENTREE = {"main.py", "__init__.py", "__main__.py", "setup.py"}
+
+NOMS_IMPORT_PAQUETS = {
+    "pil": "pillow",
+    "bs4": "beautifulsoup4",
+    "yaml": "pyyaml",
+    "sklearn": "scikit_learn",
+}
