@@ -105,7 +105,7 @@ def lire_requirements(chemin: Path | None) -> set[str]:
                 continue
             for sep in SEPARATEURS_VERSION:
                 ligne = ligne.split(sep)[0]
-                nom = ligne.strip().lower().replace("-", "_")
+            nom = ligne.strip().lower().replace("-", "_")
             noms.add(nom)
     return noms
 
