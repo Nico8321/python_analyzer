@@ -39,14 +39,7 @@ class TestAnalyserCode(unittest.TestCase):
         self.assertEqual(a.lignes_code, 2)
 
     def test_detecte_fonctions_et_classes(self):
-        code = (
-            "class A:\n"
-            "    def m(self):\n"
-            "        pass\n"
-            "\n"
-            "def f():\n"
-            "    pass\n"
-        )
+        code = "class A:\n    def m(self):\n        pass\n\ndef f():\n    pass\n"
         a = self.analyser(code)
         noms = [b.nom for b in a.fonctions]
         self.assertCountEqual(noms, ["m", "f"])
@@ -78,6 +71,14 @@ class TestParseur(unittest.TestCase):
     def test_fichier_inexistant(self):
         with self.assertRaises(FileNotFoundError):
             parseur(Path("nexiste_pas.py"))
+
+    def test_fichier_mal_encode_leve_une_erreur(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            chemin = Path(dossier) / "latin1.py"
+            # "é" en latin-1 = l'octet 0xE9, qui n'est pas de l'UTF-8 valide
+            chemin.write_bytes("# café".encode("latin-1"))
+            with self.assertRaises(UnicodeDecodeError):
+                parseur(chemin)
 
 
 if __name__ == "__main__":

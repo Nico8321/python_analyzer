@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from dependencies import lire_requirements, comparaison_dependances
+from dependencies import comparaison_dependances, lire_requirements
 
 
 class TestLireRequirements(unittest.TestCase):

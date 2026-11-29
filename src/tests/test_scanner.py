@@ -7,6 +7,7 @@ from scanner import (
     est_exclu,
     fichiers_volumineux,
     scanner_dossier,
+    trier_chemins,
 )
 
 
@@ -183,3 +184,50 @@ class TestScannerDossier(unittest.TestCase):
         noms = [f.name for f in resultat["fichiers_python"]]
         self.assertNotIn("exclu.py", noms)
         self.assertNotIn(self.racine / "venv", resultat["sous_dossiers"])
+
+
+class TestTrierChemins(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.racine = Path(self.tmp.name)
+
+        (self.racine / "src" / "outils").mkdir(parents=True)
+        (self.racine / "venv").mkdir()
+
+        (self.racine / "main.py").write_text("", encoding="utf-8")
+        (self.racine / "src" / "outils" / "calcul.py").write_text("", encoding="utf-8")
+        (self.racine / "requirements.txt").write_text("", encoding="utf-8")
+        (self.racine / "README.md").write_text("", encoding="utf-8")
+        (self.racine / "venv" / "exclu.py").write_text("", encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def noms(self, chemins):
+        """Transforme une liste de Path en liste de noms, plus simple à comparer."""
+        return [chemin.name for chemin in chemins]
+
+    def test_trouve_les_fichiers_python(self):
+        python, _, _, _ = trier_chemins(str(self.racine))
+        self.assertCountEqual(self.noms(python), ["main.py", "calcul.py"])
+
+    def test_trouve_les_sous_dossiers(self):
+        _, dossiers, _, _ = trier_chemins(str(self.racine))
+        self.assertCountEqual(self.noms(dossiers), ["src", "outils"])
+
+    def test_trouve_les_fichiers_config(self):
+        _, _, config, _ = trier_chemins(str(self.racine))
+        self.assertEqual(self.noms(config), ["requirements.txt"])
+
+    def test_range_le_reste_dans_autres_fichiers(self):
+        _, _, _, autres = trier_chemins(str(self.racine))
+        self.assertEqual(self.noms(autres), ["README.md"])
+
+    def test_ignore_les_dossiers_exclus(self):
+        python, dossiers, _, _ = trier_chemins(str(self.racine))
+        self.assertNotIn("exclu.py", self.noms(python))
+        self.assertNotIn("venv", self.noms(dossiers))
+
+    def test_dossier_vide_renvoie_quatre_listes_vides(self):
+        with tempfile.TemporaryDirectory() as vide:
+            self.assertEqual(trier_chemins(vide), ([], [], [], []))
