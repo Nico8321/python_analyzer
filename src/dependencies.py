@@ -11,10 +11,22 @@
 """
 
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 from config import FICHIERS_POINT_ENTREE, NOMS_IMPORT_PAQUETS, SEPARATEURS_VERSION
 from parser import Analyse
+
+
+@dataclass
+class ResultatDependances:
+    """Résultat de l'analyse des dépendances d'un projet."""
+
+    fichiers_inutilises: list[Path]
+    dependances_externes: set[str]
+    chemin_requirements: Path | None
+    dependances_declarees: set[str]
+    declarees_non_utilisees: set[str]
 
 
 def noms_importes(analyses: list[Analyse]) -> set[str]:
@@ -118,3 +130,41 @@ def comparaison_dependances(requirements: set[str], dependances: set[str]) -> se
         nom = nom.lower().replace("-", "_")
         importees.add(NOMS_IMPORT_PAQUETS.get(nom, nom))
     return requirements - importees
+
+
+def trouver_requirements(fichiers_config: list[Path]) -> Path | None:
+    """Renvoie le chemin de requirements.txt s'il existe, sinon None."""
+    for fichier in fichiers_config:
+        if fichier.name == "requirements.txt":
+            return fichier
+    return None
+
+
+def analyser_dependances(
+    fichiers_python: list[Path],
+    sous_dossiers: list[Path],
+    fichiers_config: list[Path],
+    analyses: list[Analyse],
+) -> ResultatDependances:
+    """Analyse les dépendances du projet et regroupe les résultats.
+
+    Utilise les chemins trouvés par le scanner et les analyses du parser.
+    Renvoie un ResultatDependances.
+    """
+
+    inutilises = fichiers_inutilises(fichiers_python, analyses)
+    utilises = modules_utilises(analyses)
+    modules_projet = modules_du_projet(fichiers_python, sous_dossiers)
+    dependances_ext = dependances_externes(utilises, modules_projet)
+    chemin_requirements = trouver_requirements(fichiers_config)
+    dependances_declarees = lire_requirements(chemin_requirements)
+    declarees_non_utilisees = comparaison_dependances(
+        dependances_declarees, dependances_ext
+    )
+    return ResultatDependances(
+        fichiers_inutilises=inutilises,
+        dependances_externes=dependances_ext,
+        chemin_requirements=chemin_requirements,
+        dependances_declarees=dependances_declarees,
+        declarees_non_utilisees=declarees_non_utilisees,
+    )
