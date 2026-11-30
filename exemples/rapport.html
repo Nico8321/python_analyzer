@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport d'analyse : dossier_pour_test</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; color: #222; }
+h1 { color: #333; }
+h2 { color: #555; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+table { border-collapse: collapse; margin-bottom: 16px; }
+th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+th { background-color: #f2f2f2; }
+pre { background: #f7f7f7; padding: 10px; }
+.anomalie { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>Rapport d'analyse : dossier_pour_test</h1>
+<h2>Présentation</h2>
+<p>Chemin : ../dossier_pour_test</p>
+<p>Date : 30/11/2026 15:30</p>
+<h3>Fichiers principaux</h3>
+<ul><li>main.py</li><li>outils/__init__.py</li></ul>
+<h3>Arborescence</h3>
+<pre>dossier_pour_test/
+├── docs/
+│   └── notes.md
+├── outils/
+│   ├── __init__.py
+│   └── calcul.py
+├── casse.py
+├── gros.py
+├── main.py
+├── README.md
+├── requirements.txt
+├── utils.py
+└── vide.py</pre>
+<h2>Statistiques globales</h2><table>
+<tr><td>Fichiers</td><td>10</td></tr>
+<tr><td>Fichiers Python</td><td>7</td></tr>
+<tr><td>Fichiers analysés</td><td>6</td></tr>
+<tr><td>Fichiers illisibles</td><td>1</td></tr>
+<tr><td>Sous-dossiers</td><td>2</td></tr>
+<tr><td>Taille totale (octets)</td><td>3175</td></tr>
+<tr><td>Lignes</td><td>106</td></tr>
+<tr><td>Lignes de code</td><td>77</td></tr>
+<tr><td>Commentaires</td><td>5</td></tr>
+<tr><td>Lignes vides</td><td>25</td></tr>
+<tr><td>Fonctions</td><td>9</td></tr>
+<tr><td>Classes</td><td>2</td></tr>
+<tr><td>Imports</td><td>7</td></tr>
+</table>
+<h2>Fichiers Python analysés</h2><table>
+<tr><th>Fichier</th><th>Lignes de code</th><th>Commentaires</th><th>Lignes vides</th><th>Fonctions</th><th>Classes</th><th>Imports</th></tr>
+<tr><td>gros.py</td><td>46</td><td>0</td><td>4</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td>main.py</td><td>22</td><td>3</td><td>13</td><td>3</td><td>1</td><td>6</td></tr>
+<tr><td>outils/__init__.py</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>outils/calcul.py</td><td>5</td><td>0</td><td>4</td><td>2</td><td>0</td><td>1</td></tr>
+<tr><td>utils.py</td><td>4</td><td>2</td><td>4</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>vide.py</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<h2>Principales fonctions et classes</h2>
+<h3>Fonctions</h3><table>
+<tr><th>Nom</th><th>Fichier</th><th>Lignes</th></tr>
+<tr><td>grosse_fonction</td><td>gros.py</td><td>42</td></tr>
+<tr><td>main</td><td>main.py</td><td>5</td></tr>
+<tr><td>lancer</td><td>main.py</td><td>4</td></tr>
+<tr><td>doubler</td><td>utils.py</td><td>3</td></tr>
+<tr><td>methode</td><td>gros.py</td><td>2</td></tr>
+</table>
+<h3>Classes</h3><table>
+<tr><th>Nom</th><th>Fichier</th><th>Lignes</th></tr>
+<tr><td>Application</td><td>main.py</td><td>10</td></tr>
+<tr><td>GrosseClasse</td><td>gros.py</td><td>3</td></tr>
+</table>
+<h2>Dépendances</h2>
+<h3>Externes</h3><ul><li>requests</li></ul>
+<p>Fichier requirements : requirements.txt</p>
+<h3>Déclarées</h3><ul><li>flask</li><li>requests</li></ul>
+<h3>Déclarées mais non utilisées</h3><ul><li>flask</li></ul>
+<h2>Anomalies et points d'attention</h2>
+<h3 class="anomalie">Fichiers vides</h3>
+<ul><li>vide.py</li><li>outils/__init__.py</li></ul>
+<h3 class="anomalie">Fichiers illisibles</h3>
+<ul><li>casse.py (invalid syntax (&lt;unknown&gt;, line 2))</li></ul>
+<h3 class="anomalie">Fichiers potentiellement inutilisés</h3>
+<ul><li>casse.py</li><li>gros.py</li><li>vide.py</li></ul>
+<h3 class="anomalie">Fichiers volumineux (octets)</h3>
+<ul><li>gros.py</li></ul>
+<h3 class="anomalie">Fichiers avec beaucoup de code</h3>
+<p>Aucun</p>
+<h3 class="anomalie">Dossiers peu ou pas utilisés</h3>
+<ul><li>docs</li></ul>
+<h3 class="anomalie">Incohérences d'organisation</h3>
+<p>Aucun</p>
+<h2>Synthèse</h2>
+<ul><li>6 fichiers Python analysés sur 7.</li><li>77 lignes de code, 9 fonctions et 2 classes.</li><li>1 dépendance(s) externe(s) détectée(s).</li><li>8 point(s) d&#x27;attention relevé(s).</li></ul>
+</body>
+</html>

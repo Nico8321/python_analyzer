@@ -1,0 +1,95 @@
+Rapport d'analyse : dossier_pour_test
+=====================================
+
+Présentation
+------------
+Chemin : ../dossier_pour_test
+Date : 30/11/2026 15:30
+Fichiers principaux :
+  - main.py
+  - outils/__init__.py
+Arborescence :
+dossier_pour_test/
+├── docs/
+│   └── notes.md
+├── outils/
+│   ├── __init__.py
+│   └── calcul.py
+├── casse.py
+├── gros.py
+├── main.py
+├── README.md
+├── requirements.txt
+├── utils.py
+└── vide.py
+
+Statistiques globales
+---------------------
+Fichiers : 10 (dont 7 Python)
+Fichiers analysés : 6
+Fichiers illisibles : 1
+Sous-dossiers : 2
+Taille totale : 3175 octets
+Lignes : 106 (code 77, commentaires 5, vides 25)
+Fonctions : 9
+Classes : 2
+Imports : 7
+
+Fichiers Python analysés
+------------------------
+  - gros.py : 46 lignes de code, 2 fonctions, 1 classes
+  - main.py : 22 lignes de code, 3 fonctions, 1 classes
+  - outils/__init__.py : 0 lignes de code, 0 fonctions, 0 classes
+  - outils/calcul.py : 5 lignes de code, 2 fonctions, 0 classes
+  - utils.py : 4 lignes de code, 2 fonctions, 0 classes
+  - vide.py : 0 lignes de code, 0 fonctions, 0 classes
+
+Principales fonctions et classes
+--------------------------------
+Fonctions :
+  - grosse_fonction (gros.py) : 42 lignes
+  - main (main.py) : 5 lignes
+  - lancer (main.py) : 4 lignes
+  - doubler (utils.py) : 3 lignes
+  - methode (gros.py) : 2 lignes
+Classes :
+  - Application (main.py) : 10 lignes
+  - GrosseClasse (gros.py) : 3 lignes
+
+Dépendances
+-----------
+Externes :
+  - requests
+Fichier requirements : requirements.txt
+Déclarées :
+  - flask
+  - requests
+Déclarées mais non utilisées :
+  - flask
+
+Anomalies et points d'attention
+-------------------------------
+Fichiers vides :
+  - vide.py
+  - outils/__init__.py
+Fichiers illisibles :
+  - casse.py (invalid syntax (<unknown>, line 2))
+Fichiers potentiellement inutilisés :
+  - casse.py
+  - gros.py
+  - vide.py
+Fichiers volumineux (octets) :
+  - gros.py
+Fichiers avec beaucoup de code :
+  Aucun
+Dossiers peu ou pas utilisés :
+  - docs
+Incohérences d'organisation :
+  Aucun
+
+Synthèse
+--------
+6 fichiers Python analysés sur 7.
+77 lignes de code, 9 fonctions et 2 classes.
+1 dépendance(s) externe(s) détectée(s).
+8 point(s) d'attention relevé(s).

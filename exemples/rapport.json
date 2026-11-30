@@ -1,0 +1,170 @@
+{
+    "presentation": {
+        "nom": "dossier_pour_test",
+        "chemin": "../dossier_pour_test",
+        "date": "30/11/2026 15:30",
+        "fichiers_principaux": [
+            "main.py",
+            "outils/__init__.py"
+        ],
+        "arborescence": "dossier_pour_test/\n├── docs/\n│   └── notes.md\n├── outils/\n│   ├── __init__.py\n│   └── calcul.py\n├── casse.py\n├── gros.py\n├── main.py\n├── README.md\n├── requirements.txt\n├── utils.py\n└── vide.py"
+    },
+    "statistiques": {
+        "fichiers_total": 10,
+        "fichiers_python": 7,
+        "fichiers_analyses": 6,
+        "fichiers_illisibles": 1,
+        "sous_dossiers": 2,
+        "taille_totale": 3175,
+        "taille_python": 3048,
+        "lignes_total": 106,
+        "lignes_code": 77,
+        "commentaires": 5,
+        "lignes_vides": 25,
+        "fonctions": 9,
+        "classes": 2,
+        "imports": 7
+    },
+    "fichiers": [
+        {
+            "chemin": "gros.py",
+            "lignes_code": 46,
+            "commentaires": 0,
+            "lignes_vides": 4,
+            "fonctions": 2,
+            "classes": 1,
+            "imports": 0
+        },
+        {
+            "chemin": "main.py",
+            "lignes_code": 22,
+            "commentaires": 3,
+            "lignes_vides": 13,
+            "fonctions": 3,
+            "classes": 1,
+            "imports": 6
+        },
+        {
+            "chemin": "outils/__init__.py",
+            "lignes_code": 0,
+            "commentaires": 0,
+            "lignes_vides": 0,
+            "fonctions": 0,
+            "classes": 0,
+            "imports": 0
+        },
+        {
+            "chemin": "outils/calcul.py",
+            "lignes_code": 5,
+            "commentaires": 0,
+            "lignes_vides": 4,
+            "fonctions": 2,
+            "classes": 0,
+            "imports": 1
+        },
+        {
+            "chemin": "utils.py",
+            "lignes_code": 4,
+            "commentaires": 2,
+            "lignes_vides": 4,
+            "fonctions": 2,
+            "classes": 0,
+            "imports": 0
+        },
+        {
+            "chemin": "vide.py",
+            "lignes_code": 0,
+            "commentaires": 0,
+            "lignes_vides": 0,
+            "fonctions": 0,
+            "classes": 0,
+            "imports": 0
+        }
+    ],
+    "classes_fonctions": {
+        "fonctions": [
+            {
+                "nom": "grosse_fonction",
+                "fichier": "gros.py",
+                "lignes": 42
+            },
+            {
+                "nom": "main",
+                "fichier": "main.py",
+                "lignes": 5
+            },
+            {
+                "nom": "lancer",
+                "fichier": "main.py",
+                "lignes": 4
+            },
+            {
+                "nom": "doubler",
+                "fichier": "utils.py",
+                "lignes": 3
+            },
+            {
+                "nom": "methode",
+                "fichier": "gros.py",
+                "lignes": 2
+            }
+        ],
+        "classes": [
+            {
+                "nom": "Application",
+                "fichier": "main.py",
+                "lignes": 10
+            },
+            {
+                "nom": "GrosseClasse",
+                "fichier": "gros.py",
+                "lignes": 3
+            }
+        ]
+    },
+    "dependances": {
+        "externes": [
+            "requests"
+        ],
+        "requirements": "requirements.txt",
+        "declarees": [
+            "flask",
+            "requests"
+        ],
+        "declarees_non_utilisees": [
+            "flask"
+        ]
+    },
+    "anomalies": {
+        "fichiers_vides": [
+            "vide.py",
+            "outils/__init__.py"
+        ],
+        "fichiers_illisibles": [
+            "casse.py (invalid syntax (<unknown>, line 2))"
+        ],
+        "fichiers_inutilises": [
+            "casse.py",
+            "gros.py",
+            "vide.py"
+        ],
+        "fichiers_volumineux": [
+            "gros.py"
+        ],
+        "fichiers_gros": [],
+        "dossiers_peu_utilises": [
+            "docs"
+        ],
+        "incoherences": []
+    },
+    "synthese": {
+        "nombre_anomalies": 8,
+        "nombre_dependances_externes": 1,
+        "resume": [
+            "6 fichiers Python analysés sur 7.",
+            "77 lignes de code, 9 fonctions et 2 classes.",
+            "1 dépendance(s) externe(s) détectée(s).",
+            "8 point(s) d'attention relevé(s)."
+        ]
+    }
+}
