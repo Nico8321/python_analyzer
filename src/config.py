@@ -23,3 +23,4 @@ NOMS_IMPORT_PAQUETS = {
     "yaml": "pyyaml",
     "sklearn": "scikit_learn",
 }
+SEUIL_LIGNES_CODE = 100
