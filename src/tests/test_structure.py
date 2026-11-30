@@ -6,6 +6,7 @@ from dependencies import ResultatDependances
 from parser import Analyse
 from structure import (
     a_un_readme,
+    analyser_structure,
     arborescence,
     dossiers_peu_utilises,
     dossiers_sans_init,
@@ -340,3 +341,44 @@ class TestArborescence(unittest.TestCase):
         self.assertNotIn("venv", resultat)
         self.assertNotIn("__pycache__", resultat)
         self.assertNotIn("truc.py", resultat)
+
+
+class TestAnalyserStructure(unittest.TestCase):
+    def test_regroupe_tous_les_resultats(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            racine = Path(dossier) / "projet"
+            (racine / "outils").mkdir(parents=True)
+            (racine / "docs").mkdir()
+            for nom in ["main.py", "outils/__init__.py", "outils/calcul.py", "README.md"]:
+                (racine / nom).write_text("", encoding="utf-8")
+
+            fichiers_python = [
+                racine / "main.py",
+                racine / "outils" / "__init__.py",
+                racine / "outils" / "calcul.py",
+            ]
+            sous_dossiers = [racine / "outils", racine / "docs"]
+            autres_fichiers = [racine / "README.md"]
+            analyses = [
+                creer_analyse(racine / "main.py", 50),
+                creer_analyse(racine / "outils" / "calcul.py", 5),
+            ]
+
+            resultat = analyser_structure(
+                racine,
+                fichiers_python,
+                sous_dossiers,
+                autres_fichiers,
+                analyses,
+                creer_dependances(),
+                seuil_lignes=10,
+            )
+
+            self.assertEqual(
+                resultat.fichiers_principaux,
+                [racine / "main.py", racine / "outils" / "__init__.py"],
+            )
+            self.assertEqual(resultat.fichiers_gros, [racine / "main.py"])
+            self.assertEqual(resultat.dossiers_peu_utilises, [racine / "docs"])
+            self.assertEqual(resultat.incoherences, [])
+            self.assertTrue(resultat.arborescence.startswith("projet/"))
