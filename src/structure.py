@@ -9,11 +9,23 @@
 
 """
 
+from dataclasses import dataclass
 from pathlib import Path
 
-from config import DOSSIERS_EXCLUS, FICHIERS_POINT_ENTREE
+from config import DOSSIERS_EXCLUS, FICHIERS_POINT_ENTREE, SEUIL_LIGNES_CODE
 from dependencies import ResultatDependances
 from parser import Analyse
+
+
+@dataclass
+class ResultatStructure:
+    """Résultat de l'analyse de la structure d'un projet."""
+
+    fichiers_principaux: list[Path]
+    fichiers_gros: list[Path]
+    dossiers_peu_utilises: list[Path]
+    incoherences: list[str]
+    arborescence: str
 
 
 def fichiers_principaux(fichiers_python: list[Path]) -> list[Path]:
@@ -144,3 +156,28 @@ def arborescence(racine: Path) -> str:
     """Renvoie une représentation de l'arborescence du projet, sous forme de texte."""
     lignes = [racine.name + "/"] + lignes_arborescence(racine)
     return "\n".join(lignes)
+
+
+def analyser_structure(
+    racine: Path,
+    fichiers_python: list[Path],
+    sous_dossiers: list[Path],
+    autres_fichiers: list[Path],
+    analyses: list[Analyse],
+    dependances: ResultatDependances,
+    seuil_lignes: int = SEUIL_LIGNES_CODE,
+) -> ResultatStructure:
+    """Analyse l'organisation du projet et regroupe les résultats.
+
+    Utilise les chemins trouvés par le scanner, les analyses du parser
+    et le résultat des dépendances. Renvoie un ResultatStructure.
+    """
+    return ResultatStructure(
+        fichiers_principaux=fichiers_principaux(fichiers_python),
+        fichiers_gros=fichiers_gros(analyses, seuil_lignes),
+        dossiers_peu_utilises=dossiers_peu_utilises(sous_dossiers, fichiers_python),
+        incoherences=incoherences(
+            racine, fichiers_python, sous_dossiers, autres_fichiers, dependances
+        ),
+        arborescence=arborescence(racine),
+    )
