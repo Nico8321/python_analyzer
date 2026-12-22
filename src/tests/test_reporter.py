@@ -98,7 +98,9 @@ def creer_structure(incoherences: list[str] | None = None) -> ResultatStructure:
 def creer_rapport() -> dict:
     """Construit un rapport complet à partir de données factices."""
     analyses = [
-        creer_analyse("main.py", 10, fonctions=[Bloc("main", 8)], imports=["os"]),
+        creer_analyse(
+            "main.py", 10, fonctions=[Bloc(nom="main", lignes=8)], imports=["os"]
+        ),
         creer_analyse("vide.py", est_vide=True),
     ]
     illisibles = [(RACINE / "casse.py", "invalid syntax")]
@@ -136,8 +138,15 @@ class TestCheminsRelatifs(unittest.TestCase):
 class TestSectionStatistiques(unittest.TestCase):
     def test_additionne_les_analyses(self):
         analyses = [
-            creer_analyse("a.py", 10, fonctions=[Bloc("f", 3)], imports=["os"]),
-            creer_analyse("b.py", 5, fonctions=[Bloc("g", 2)], classes=[Bloc("C", 4)]),
+            creer_analyse(
+                "a.py", 10, fonctions=[Bloc(nom="f", lignes=3)], imports=["os"]
+            ),
+            creer_analyse(
+                "b.py",
+                5,
+                fonctions=[Bloc(nom="g", lignes=2)],
+                classes=[Bloc(nom="C", lignes=4)],
+            ),
         ]
         stats = section_statistiques(creer_scan(), analyses, [])
         self.assertEqual(stats["lignes_code"], 15)
@@ -164,7 +173,11 @@ class TestSectionFichiers(unittest.TestCase):
         self.assertEqual([f["chemin"] for f in fichiers], ["a.py", "b.py"])
 
     def test_compte_fonctions_et_classes(self):
-        analyses = [creer_analyse("a.py", fonctions=[Bloc("f", 1), Bloc("g", 1)])]
+        analyses = [
+            creer_analyse(
+                "a.py", fonctions=[Bloc(nom="f", lignes=1), Bloc(nom="g", lignes=1)]
+            )
+        ]
         fichier = section_fichiers(analyses, RACINE)[0]
         self.assertEqual(fichier["fonctions"], 2)
         self.assertEqual(fichier["classes"], 0)
@@ -173,20 +186,23 @@ class TestSectionFichiers(unittest.TestCase):
 class TestPlusGrosBlocs(unittest.TestCase):
     def test_trie_du_plus_gros_au_plus_petit(self):
         analyses = [
-            creer_analyse("a.py", fonctions=[Bloc("petite", 2), Bloc("grosse", 20)]),
-            creer_analyse("b.py", fonctions=[Bloc("moyenne", 10)]),
+            creer_analyse(
+                "a.py",
+                fonctions=[Bloc(nom="petite", lignes=2), Bloc(nom="grosse", lignes=20)],
+            ),
+            creer_analyse("b.py", fonctions=[Bloc(nom="moyenne", lignes=10)]),
         ]
         blocs = plus_gros_blocs(analyses, RACINE, "fonctions")
         self.assertEqual([b["nom"] for b in blocs], ["grosse", "moyenne", "petite"])
         self.assertEqual(blocs[1]["fichier"], "b.py")
 
     def test_limite_au_nombre_demande(self):
-        fonctions = [Bloc(f"f{i}", i) for i in range(10)]
+        fonctions = [Bloc(nom=f"f{i}", lignes=i) for i in range(10)]
         analyses = [creer_analyse("a.py", fonctions=fonctions)]
         self.assertEqual(len(plus_gros_blocs(analyses, RACINE, "fonctions", 3)), 3)
 
     def test_classes(self):
-        analyses = [creer_analyse("a.py", classes=[Bloc("C", 5)])]
+        analyses = [creer_analyse("a.py", classes=[Bloc(nom="C", lignes=5)])]
         blocs = plus_gros_blocs(analyses, RACINE, "classes")
         self.assertEqual(blocs[0]["nom"], "C")
 

@@ -96,13 +96,13 @@ def section_statistiques(
         "imports": 0,
     }
     for analyse in analyses:
-        stats["lignes_total"] += analyse.nb_lignes
-        stats["lignes_code"] += analyse.lignes_code
-        stats["commentaires"] += analyse.commentaires
-        stats["lignes_vides"] += analyse.vides
-        stats["fonctions"] += len(analyse.fonctions)
-        stats["classes"] += len(analyse.classes)
-        stats["imports"] += len(analyse.imports)
+        stats["lignes_total"] += analyse["nb_lignes"]
+        stats["lignes_code"] += analyse["lignes_code"]
+        stats["commentaires"] += analyse["commentaires"]
+        stats["lignes_vides"] += analyse["vides"]
+        stats["fonctions"] += len(analyse["fonctions"])
+        stats["classes"] += len(analyse["classes"])
+        stats["imports"] += len(analyse["imports"])
     return stats
 
 
@@ -112,13 +112,13 @@ def section_fichiers(analyses: list[Analyse], racine: Path) -> list[dict]:
     for analyse in analyses:
         fichiers.append(
             {
-                "chemin": chemin_relatif(analyse.chemin, racine),
-                "lignes_code": analyse.lignes_code,
-                "commentaires": analyse.commentaires,
-                "lignes_vides": analyse.vides,
-                "fonctions": len(analyse.fonctions),
-                "classes": len(analyse.classes),
-                "imports": len(analyse.imports),
+                "chemin": chemin_relatif(analyse["chemin"], racine),
+                "lignes_code": analyse["lignes_code"],
+                "commentaires": analyse["commentaires"],
+                "lignes_vides": analyse["vides"],
+                "fonctions": len(analyse["fonctions"]),
+                "classes": len(analyse["classes"]),
+                "imports": len(analyse["imports"]),
             }
         )
     fichiers.sort(key=cle_chemin)
@@ -134,12 +134,12 @@ def plus_gros_blocs(
     """
     blocs = []
     for analyse in analyses:
-        for bloc in getattr(analyse, type_bloc):
+        for bloc in analyse[type_bloc]:
             blocs.append(
                 {
-                    "nom": bloc.nom,
-                    "fichier": chemin_relatif(analyse.chemin, racine),
-                    "lignes": bloc.lignes,
+                    "nom": bloc["nom"],
+                    "fichier": chemin_relatif(analyse["chemin"], racine),
+                    "lignes": bloc["lignes"],
                 }
             )
     blocs.sort(key=cle_lignes, reverse=True)
@@ -178,8 +178,8 @@ def section_anomalies(
     """Une liste par type d'anomalie (vides, illisibles, inutilisés, etc.)."""
     vides = []
     for analyse in analyses:
-        if analyse.est_vide:
-            vides.append(chemin_relatif(analyse.chemin, racine))
+        if analyse["est_vide"]:
+            vides.append(chemin_relatif(analyse["chemin"], racine))
 
     textes_illisibles = []
     for chemin, erreur in illisibles:

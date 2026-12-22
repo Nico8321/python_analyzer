@@ -36,7 +36,8 @@ class TestAnalyserFichiers(unittest.TestCase):
             fichier.write_text("def f():\n    pass\n", encoding="utf-8")
             analyses, illisibles = analyser_fichiers([fichier])
             self.assertEqual(len(analyses), 1)
-            self.assertEqual(analyses[0].chemin, fichier)
+            self.assertEqual(analyses[0]["chemin"], fichier)
+            self.assertEqual(analyses[0]["lignes_code"], 2)
             self.assertEqual(illisibles, [])
 
     def test_fichier_casse_va_dans_illisibles(self):

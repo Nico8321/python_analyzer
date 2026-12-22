@@ -9,40 +9,46 @@
 • Détection des fichiers vides ou potentiellement inutilisés.
 L'analyse du code devra s'appuyer notamment sur le module ast de Python.
 """
+
 """Analyse d'un fichier Python avec ast (structure) et tokenize (commentaires)."""
 
 import ast
 import io
 import tokenize
-from dataclasses import dataclass
 from pathlib import Path
+from typing import TypedDict
+
+# Une fonction ou une classe, avec sa taille en lignes.
+Bloc = TypedDict(
+    "Bloc",
+    {
+        "nom": str,
+        "lignes": int,
+    },
+)
 
 
-@dataclass
-class Bloc:
-    """Une fonction ou une classe, avec sa taille en lignes."""
-    nom: str
-    lignes: int
-
-
-@dataclass
-class Analyse:
-    chemin: Path
-    nb_lignes: int
-    lignes_code: int
-    vides: int
-    commentaires: int
-    fonctions: list[Bloc]
-    classes: list[Bloc]
-    imports: list[str]
-    plus_grosse_fonction: Bloc | None
-    plus_grosse_classe: Bloc | None
-    est_vide: bool
+Analyse = TypedDict(
+    "Analyse",
+    {
+        "chemin": Path,
+        "nb_lignes": int,
+        "lignes_code": int,
+        "vides": int,
+        "commentaires": int,
+        "fonctions": list[Bloc],
+        "classes": list[Bloc],
+        "imports": list[str],
+        "plus_grosse_fonction": Bloc | None,
+        "plus_grosse_classe": Bloc | None,
+        "est_vide": bool,
+    },
+)
 
 
 def taille(bloc: Bloc) -> int:
     """Sert de clé à max() : compare les blocs selon leur nombre de lignes."""
-    return bloc.lignes
+    return bloc["lignes"]
 
 
 def compter_commentaires(texte: str) -> int:
@@ -76,9 +82,13 @@ def analyser_code(chemin: Path, texte: str) -> Analyse:
 
     for noeud in ast.walk(arbre):
         if isinstance(noeud, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            fonctions.append(Bloc(noeud.name, noeud.end_lineno - noeud.lineno + 1))
+            fonctions.append(
+                Bloc(nom=noeud.name, lignes=noeud.end_lineno - noeud.lineno + 1)
+            )
         elif isinstance(noeud, ast.ClassDef):
-            classes.append(Bloc(noeud.name, noeud.end_lineno - noeud.lineno + 1))
+            classes.append(
+                Bloc(nom=noeud.name, lignes=noeud.end_lineno - noeud.lineno + 1)
+            )
         elif isinstance(noeud, ast.Import):
             for alias in noeud.names:
                 imports.append(alias.name)

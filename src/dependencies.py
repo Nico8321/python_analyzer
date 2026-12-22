@@ -34,7 +34,7 @@ def noms_importes(analyses: list[Analyse]) -> set[str]:
     """Renvoie toutes les parties des noms importés (ex. "a.b" donne "a" et "b")."""
     noms = set()
     for analyse in analyses:
-        for importe in analyse.imports:
+        for importe in analyse["imports"]:
             for partie in importe.split("."):
                 if partie != "":
                     noms.add(partie)
@@ -68,7 +68,7 @@ def modules_utilises(analyses: list[Analyse]) -> set[str]:
     """Renvoie le nom racine de chaque module importé (ex. "os.path" donne "os")."""
     resultat = set()
     for analyse in analyses:
-        for importe in analyse.imports:
+        for importe in analyse["imports"]:
             if importe == ".":
                 continue
             nom = importe.split(".")[0]

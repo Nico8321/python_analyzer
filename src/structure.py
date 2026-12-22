@@ -42,8 +42,8 @@ def fichiers_gros(analyses: list[Analyse], seuil_lignes: int) -> list[Path]:
     """Renvoie les fichiers dont le nombre de lignes de code dépasse le seuil."""
     chemins = []
     for analyse in analyses:
-        if analyse.lignes_code > seuil_lignes:
-            chemins.append(analyse.chemin)
+        if analyse["lignes_code"] > seuil_lignes:
+            chemins.append(analyse["chemin"])
     return chemins
 
 
