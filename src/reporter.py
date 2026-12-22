@@ -157,13 +157,13 @@ def section_classes_fonctions(analyses: list[Analyse], racine: Path) -> dict:
 def section_dependances(dependances: ResultatDependances, racine: Path) -> dict:
     """Dépendances externes, déclarées et déclarées mais non utilisées."""
     requirements = None
-    if dependances.chemin_requirements is not None:
-        requirements = chemin_relatif(dependances.chemin_requirements, racine)
+    if dependances["chemin_requirements"] is not None:
+        requirements = chemin_relatif(dependances["chemin_requirements"], racine)
     return {
-        "externes": sorted(dependances.dependances_externes),
+        "externes": sorted(dependances["dependances_externes"]),
         "requirements": requirements,
-        "declarees": sorted(dependances.dependances_declarees),
-        "declarees_non_utilisees": sorted(dependances.declarees_non_utilisees),
+        "declarees": sorted(dependances["dependances_declarees"]),
+        "declarees_non_utilisees": sorted(dependances["declarees_non_utilisees"]),
     }
 
 
@@ -189,7 +189,7 @@ def section_anomalies(
         "fichiers_vides": vides,
         "fichiers_illisibles": textes_illisibles,
         "fichiers_inutilises": chemins_relatifs(
-            dependances.fichiers_inutilises, racine
+            dependances["fichiers_inutilises"], racine
         ),
         "fichiers_volumineux": chemins_relatifs(scan["fichiers_volumineux"], racine),
         "fichiers_gros": chemins_relatifs(structure["fichiers_gros"], racine),

@@ -232,16 +232,16 @@ class TestAnalyserDependances(unittest.TestCase):
                 fichiers_python, [], [chemin_requirements], analyses
             )
 
-            self.assertEqual(resultat.fichiers_inutilises, [racine / "vieux.py"])
-            self.assertEqual(resultat.dependances_externes, {"requests"})
-            self.assertEqual(resultat.chemin_requirements, chemin_requirements)
-            self.assertEqual(resultat.dependances_declarees, {"requests", "flask"})
-            self.assertEqual(resultat.declarees_non_utilisees, {"flask"})
+            self.assertEqual(resultat["fichiers_inutilises"], [racine / "vieux.py"])
+            self.assertEqual(resultat["dependances_externes"], {"requests"})
+            self.assertEqual(resultat["chemin_requirements"], chemin_requirements)
+            self.assertEqual(resultat["dependances_declarees"], {"requests", "flask"})
+            self.assertEqual(resultat["declarees_non_utilisees"], {"flask"})
 
     def test_sans_requirements(self):
         analyses = [creer_analyse(["requests"])]
         resultat = analyser_dependances([Path("main.py")], [], [], analyses)
-        self.assertIsNone(resultat.chemin_requirements)
-        self.assertEqual(resultat.dependances_declarees, set())
-        self.assertEqual(resultat.declarees_non_utilisees, set())
-        self.assertEqual(resultat.dependances_externes, {"requests"})
+        self.assertIsNone(resultat["chemin_requirements"])
+        self.assertEqual(resultat["dependances_declarees"], set())
+        self.assertEqual(resultat["declarees_non_utilisees"], set())
+        self.assertEqual(resultat["dependances_externes"], {"requests"})

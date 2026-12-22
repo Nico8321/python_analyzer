@@ -11,22 +11,23 @@
 """
 
 import sys
-from dataclasses import dataclass
 from pathlib import Path
+from typing import TypedDict
 
 from config import FICHIERS_POINT_ENTREE, NOMS_IMPORT_PAQUETS, SEPARATEURS_VERSION
 from parser import Analyse
 
-
-@dataclass
-class ResultatDependances:
-    """Résultat de l'analyse des dépendances d'un projet."""
-
-    fichiers_inutilises: list[Path]
-    dependances_externes: set[str]
-    chemin_requirements: Path | None
-    dependances_declarees: set[str]
-    declarees_non_utilisees: set[str]
+# Résultat de l'analyse des dépendances d'un projet.
+ResultatDependances = TypedDict(
+    "ResultatDependances",
+    {
+        "fichiers_inutilises": list[Path],
+        "dependances_externes": set[str],
+        "chemin_requirements": Path | None,
+        "dependances_declarees": set[str],
+        "declarees_non_utilisees": set[str],
+    },
+)
 
 
 def noms_importes(analyses: list[Analyse]) -> set[str]:

@@ -123,7 +123,10 @@ def incoherences(
         messages.append(f"Test hors d'un dossier tests/ : {fichier}")
     for fichier in noms_non_importables(fichiers_python):
         messages.append(f"Nom de fichier non importable : {fichier}")
-    if dependances.dependances_externes and dependances.chemin_requirements is None:
+    if (
+        dependances["dependances_externes"]
+        and dependances["chemin_requirements"] is None
+    ):
         messages.append("Dépendances externes utilisées mais pas de requirements.txt")
     if not a_un_readme(racine, autres_fichiers):
         messages.append("Pas de README à la racine du projet")
