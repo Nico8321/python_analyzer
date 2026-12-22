@@ -14,6 +14,8 @@ import html
 import json
 from datetime import datetime
 from pathlib import Path
+import re
+from unittest import result
 
 from dependencies import ResultatDependances
 from parser import Analyse
@@ -270,12 +272,13 @@ def titre_txt(texte: str, caractere: str) -> list[str]:
 
 def liste_txt(elements: list[str]) -> list[str]:
     """Transforme une liste en lignes à puces ("Aucun" si vide)."""
+    result = []
     if not elements:
-        return ["  Aucun"]
-    lignes = []
+        result = ["  Aucun"]
     for element in elements:
-        lignes.append(f"  - {element}")
-    return lignes
+        result.append(f"  - {element}")
+
+    return result
 
 
 def exporter_txt(rapport: dict) -> str:
@@ -364,12 +367,15 @@ def exporter_txt(rapport: dict) -> str:
 
 def liste_html(elements: list[str]) -> str:
     """Transforme une liste en <ul><li>…</li></ul> échappé ("Aucun" si vide)."""
+    result = ""
     if not elements:
-        return "<p>Aucun</p>"
-    items = ""
-    for element in elements:
-        items += f"<li>{html.escape(element)}</li>"
-    return f"<ul>{items}</ul>"
+        result = "<p>Aucun</p>"
+    else:
+        items = ""
+        for element in elements:
+            items += f"<li>{html.escape(element)}</li>"
+        result = f"<ul>{items}</ul>"
+    return result
 
 
 def ligne_tableau_html(cellules: list) -> str:

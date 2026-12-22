@@ -99,10 +99,12 @@ def noms_non_importables(fichiers_python: list[Path]) -> list[Path]:
 
 def a_un_readme(racine: Path, autres_fichiers: list[Path]) -> bool:
     """Renvoie True s'il y a un README à la racine du projet."""
+    result = False
     for fichier in autres_fichiers:
         if fichier.parent == racine and fichier.name.lower().startswith("readme"):
-            return True
-    return False
+            result = True
+            break
+    return result
 
 
 def incoherences(

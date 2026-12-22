@@ -13,6 +13,7 @@
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from unittest import result
 
 from config import FICHIERS_POINT_ENTREE, NOMS_IMPORT_PAQUETS, SEPARATEURS_VERSION
 from parser import Analyse
@@ -106,20 +107,18 @@ def lire_requirements(chemin: Path | None) -> set[str]:
     Les noms sont mis en minuscules, les "-" sont remplacés par "_" et les
     versions sont retirées. Renvoie un ensemble vide si le fichier est absent.
     """
-    if chemin is None or not chemin.exists():
-        return set()
-
-    noms = set()
-    with open(chemin, encoding="utf-8") as f:
-        for ligne in f:
-            ligne = ligne.strip()
-            if ligne == "" or ligne.startswith("#"):
-                continue
-            for sep in SEPARATEURS_VERSION:
-                ligne = ligne.split(sep)[0]
-            nom = ligne.strip().lower().replace("-", "_")
-            noms.add(nom)
-    return noms
+    result = set()
+    if chemin is not None and chemin.exists():
+        with open(chemin, encoding="utf-8") as f:
+            for ligne in f:
+                ligne = ligne.strip()
+                if ligne == "" or ligne.startswith("#"):
+                    continue
+                for sep in SEPARATEURS_VERSION:
+                    ligne = ligne.split(sep)[0]
+                nom = ligne.strip().lower().replace("-", "_")
+                result.add(nom)
+    return result
 
 
 def comparaison_dependances(requirements: set[str], dependances: set[str]) -> set[str]:
@@ -134,10 +133,12 @@ def comparaison_dependances(requirements: set[str], dependances: set[str]) -> se
 
 def trouver_requirements(fichiers_config: list[Path]) -> Path | None:
     """Renvoie le chemin de requirements.txt s'il existe, sinon None."""
+    result = None
     for fichier in fichiers_config:
         if fichier.name == "requirements.txt":
-            return fichier
-    return None
+            result = fichier
+            break
+    return result
 
 
 def analyser_dependances(

@@ -89,13 +89,12 @@ def main() -> None:
 
     if args.sortie is None:
         print(texte)
-        return
-    try:
-        ecrire_rapport(texte, Path(args.sortie))
-    except OSError as e:
-        print(f"Impossible d'écrire le rapport : {e}")
-        return
-    print(f"Rapport écrit dans {args.sortie}")
+    else:
+        try:
+            ecrire_rapport(texte, Path(args.sortie))
+            print(f"Rapport écrit dans {args.sortie}")
+        except OSError as e:
+            print(f"Impossible d'écrire le rapport : {e}")
 
 
 if __name__ == "__main__":

@@ -15,10 +15,12 @@ from config import DOSSIERS_EXCLUS, FICHIERS_CONFIG
 
 def est_exclu(chemin: Path, racine: Path) -> bool:
     """Renvoie True si le chemin est dans un dossier exclu."""
+    result = False
     for partie in chemin.relative_to(racine).parts:
         if partie in DOSSIERS_EXCLUS:
-            return True
-    return False
+            result = True
+            break
+    return result
 
 
 def trier_chemins(
