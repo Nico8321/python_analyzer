@@ -349,7 +349,12 @@ class TestAnalyserStructure(unittest.TestCase):
             racine = Path(dossier) / "projet"
             (racine / "outils").mkdir(parents=True)
             (racine / "docs").mkdir()
-            for nom in ["main.py", "outils/__init__.py", "outils/calcul.py", "README.md"]:
+            for nom in [
+                "main.py",
+                "outils/__init__.py",
+                "outils/calcul.py",
+                "README.md",
+            ]:
                 (racine / nom).write_text("", encoding="utf-8")
 
             fichiers_python = [
@@ -375,10 +380,10 @@ class TestAnalyserStructure(unittest.TestCase):
             )
 
             self.assertEqual(
-                resultat.fichiers_principaux,
+                resultat["fichiers_principaux"],
                 [racine / "main.py", racine / "outils" / "__init__.py"],
             )
-            self.assertEqual(resultat.fichiers_gros, [racine / "main.py"])
-            self.assertEqual(resultat.dossiers_peu_utilises, [racine / "docs"])
-            self.assertEqual(resultat.incoherences, [])
-            self.assertTrue(resultat.arborescence.startswith("projet/"))
+            self.assertEqual(resultat["fichiers_gros"], [racine / "main.py"])
+            self.assertEqual(resultat["dossiers_peu_utilises"], [racine / "docs"])
+            self.assertEqual(resultat["incoherences"], [])
+            self.assertTrue(resultat["arborescence"].startswith("projet/"))

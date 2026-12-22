@@ -9,23 +9,24 @@
 
 """
 
-from dataclasses import dataclass
 from pathlib import Path
+from typing import TypedDict
 
 from config import DOSSIERS_EXCLUS, FICHIERS_POINT_ENTREE, SEUIL_LIGNES_CODE
 from dependencies import ResultatDependances
 from parser import Analyse
 
-
-@dataclass
-class ResultatStructure:
-    """Résultat de l'analyse de la structure d'un projet."""
-
-    fichiers_principaux: list[Path]
-    fichiers_gros: list[Path]
-    dossiers_peu_utilises: list[Path]
-    incoherences: list[str]
-    arborescence: str
+# Résultat de l'analyse de la structure d'un projet.
+ResultatStructure = TypedDict(
+    "ResultatStructure",
+    {
+        "fichiers_principaux": list[Path],
+        "fichiers_gros": list[Path],
+        "dossiers_peu_utilises": list[Path],
+        "incoherences": list[str],
+        "arborescence": str,
+    },
+)
 
 
 def fichiers_principaux(fichiers_python: list[Path]) -> list[Path]:

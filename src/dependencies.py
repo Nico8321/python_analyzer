@@ -13,7 +13,6 @@
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from unittest import result
 
 from config import FICHIERS_POINT_ENTREE, NOMS_IMPORT_PAQUETS, SEPARATEURS_VERSION
 from parser import Analyse

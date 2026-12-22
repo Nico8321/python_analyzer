@@ -14,8 +14,6 @@ import html
 import json
 from datetime import datetime
 from pathlib import Path
-import re
-from unittest import result
 
 from dependencies import ResultatDependances
 from parser import Analyse
@@ -70,8 +68,10 @@ def section_presentation(
         "nom": racine.name,
         "chemin": str(racine),
         "date": date.strftime("%d/%m/%Y %H:%M"),
-        "fichiers_principaux": chemins_relatifs(structure.fichiers_principaux, racine),
-        "arborescence": structure.arborescence,
+        "fichiers_principaux": chemins_relatifs(
+            structure["fichiers_principaux"], racine
+        ),
+        "arborescence": structure["arborescence"],
     }
 
 
@@ -192,11 +192,11 @@ def section_anomalies(
             dependances.fichiers_inutilises, racine
         ),
         "fichiers_volumineux": chemins_relatifs(scan["fichiers_volumineux"], racine),
-        "fichiers_gros": chemins_relatifs(structure.fichiers_gros, racine),
+        "fichiers_gros": chemins_relatifs(structure["fichiers_gros"], racine),
         "dossiers_peu_utilises": chemins_relatifs(
-            structure.dossiers_peu_utilises, racine
+            structure["dossiers_peu_utilises"], racine
         ),
-        "incoherences": structure.incoherences,
+        "incoherences": structure["incoherences"],
     }
 
 
